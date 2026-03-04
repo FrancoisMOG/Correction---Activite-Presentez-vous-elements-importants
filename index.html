@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activité : Présentez-vous - Éléments importants</title>
+    <style>
+        /* 
+         * DESIGN SYSTEM & VARIABLES
+         */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-light: #f0f2f5;
+            --white: #ffffff;
+            --text-main: #333333;
+            --border-color: #d1d5db;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 12px; /* Police augmentée pour remplir la page */
+            line-height: 1.4; 
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            padding: 20px;
+        }
+
+        /* BOUTON D'EXPORT */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+            transition: transform 0.2s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* LAYOUT CONTAINER (A4 Simulation) */
+        .page-container {
+            width: 210mm;
+            min-height: 297mm; 
+            margin: 0 auto;
+            background: var(--white);
+            /* Marges internes ajustées pour occuper toute la largeur */
+            padding: 10mm 12mm; 
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* HEADER */
+        header {
+            margin-bottom: 15px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 17px;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* SECTIONS */
+        section {
+            margin-bottom: 12px; /* Plus d'espace vertical pour remplir la page */
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            background: #fff;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        /* SECTION HEADER */
+        .section-header {
+            display: flex;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 5px 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .step-number {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        h2 {
+            font-size: 12px;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* OBJECTIVE BOX */
+        .objective {
+            background-color: #ebf5fb;
+            border-left: 3px solid var(--accent-color);
+            padding: 5px 10px;
+            margin: 6px 10px;
+            border-radius: 2px;
+            font-size: 11px;
+        }
+
+        .objective strong {
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* CONTENT LIST */
+        .content-list {
+            list-style: none;
+            padding: 0 10px 10px 10px;
+        }
+
+        .content-list li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 5px; /* Espacement entre les puces augmenté */
+            color: #444;
+            text-align: justify; /* Justifier le texte pour remplir les lignes */
+        }
+
+        .content-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        /* PRINT OPTIMIZATION */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .print-btn {
+                display: none !important;
+            }
+
+            .page-container {
+                width: 100%;
+                max-width: 100%;
+                box-shadow: none;
+                margin: 0;
+                border: none;
+                padding: 8mm 10mm; /* Marges d'impression finales optimisées */
+            }
+
+            @page {
+                size: A4;
+                margin: 0mm; /* Full bleed */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bouton d'action flottant -->
+    <button class="print-btn" onclick="window.print()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Télécharger en PDF
+    </button>
+
+    <div class="page-container">
+        <header>
+            <h1>Structure optimale pour répondre à “Présentez‑vous”</h1>
+            <div class="subtitle">Activité : Répondez à la question « Présentez-vous » - éléments importants</div>
+        </header>
+
+        <main>
+            <!-- Section 1 -->
+            <section>
+                <div class="section-header">
+                    <span class="step-number">1</span>
+                    <h2>Accroche courte et identité professionnelle</h2>
+                </div>
+                <div class="objective">
+                    <strong>Objectif</strong>
+                    Donner immédiatement une image claire de qui vous êtes aujourd’hui.
+                </div>
+                <ul class="content-list">
+                    <li>Votre métier / rôle actuel ou récent</li>
+                    <li>Votre niveau d’expérience</li>
+                    <li>Votre spécialité ou votre valeur ajoutée principale</li>
+                </ul>
+            </section>
+
+            <!-- Section 2 -->
+            <section>
+                <div class="section-header">
+                    <span class="step-number">2</span>
+                    <h2>Parcours résumé en 3 points clés</h2>
+                </div>
+                <div class="objective">
+                    <strong>Objectif</strong>
+                    Montrer un fil conducteur cohérent, sans raconter toute votre vie.
+                </div>
+                <ul class="content-list">
+                    <li>2 à 3 étapes significatives</li>
+                    <li>Ce que vous avez appris ou développé</li>
+                    <li>Ce qui vous a amené logiquement au poste visé</li>
+                </ul>
+            </section>
+
+            <!-- Section 3 -->
+            <section>
+                <div class="section-header">
+                    <span class="step-number">3</span>
+                    <h2>Vos compétences fortes (ciblées pour le poste)</h2>
+                </div>
+                <div class="objective">
+                    <strong>Objectif</strong>
+                    Rassurer immédiatement sur votre capacité à être opérationnel.
+                </div>
+                <ul class="content-list">
+                    <li>2 compétences techniques essentielles</li>
+                    <li>1 compétence comportementale différenciante</li>
+                    <li>Illustrées par un mini‑exemple ou un résultat concret</li>
+                </ul>
+            </section>
+
+            <!-- Section 4 -->
+            <section>
+                <div class="section-header">
+                    <span class="step-number">4</span>
+                    <h2>Votre motivation spécifique pour le poste</h2>
+                </div>
+                <div class="objective">
+                    <strong>Objectif</strong>
+                    Montrer que vous n’êtes pas là par hasard.
+                </div>
+                <ul class="content-list">
+                    <li>Ce qui vous attire dans le poste</li>
+                    <li>Ce que vous comprenez des enjeux</li>
+                    <li>Le lien avec votre parcours ou vos valeurs</li>
+                </ul>
+            </section>
+
+            <!-- Section 5 -->
+            <section>
+                <div class="section-header">
+                    <span class="step-number">5</span>
+                    <h2>Ce que vous apporterez à l’entreprise</h2>
+                </div>
+                <div class="objective">
+                    <strong>Objectif</strong>
+                    Vous projeter dans le rôle et montrer votre valeur ajoutée.
+                </div>
+                <ul class="content-list">
+                    <li>Votre contribution immédiate</li>
+                    <li>Votre vision à moyen terme</li>
+                    <li>Votre manière de travailler</li>
+                </ul>
+            </section>
+
+            <!-- Section 6 -->
+            <section>
+                <div class="section-header">
+                    <span class="step-number">6</span>
+                    <h2>Une phrase de clôture simple et professionnelle</h2>
+                </div>
+                <div class="objective">
+                    <strong>Objectif</strong>
+                    Terminer avec assurance et ouverture.
+                </div>
+                <ul class="content-list">
+                    <li>Montrer que vous êtes prêt à poursuivre l’échange</li>
+                    <li>Rester naturel</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
